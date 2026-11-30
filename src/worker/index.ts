@@ -300,6 +300,8 @@ app.get("/export", async (c) => {
   });
 });
 
+app.get("/signin", (c) => c.redirect("/"));
+
 app.route("/", benchmarks);
 
 app.all("*", (c) => c.json({ error: "Not found" }, 404));

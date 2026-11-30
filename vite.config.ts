@@ -27,7 +27,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        navigateFallbackDenylist: [/^\/api\//, /^\/cdn-cgi\//],
+        globPatterns: ["**/*.{js,css,svg,png,ico,webmanifest}"],
+        navigateFallback: null,
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith("/api/") ,

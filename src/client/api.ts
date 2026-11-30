@@ -4,6 +4,16 @@ import type { BenchmarkDetail, BenchmarkSummary, Entry, ExerciseDetail, Exercise
 
 export class ApiError extends Error {}
 
+const SIGN_IN_ATTEMPT_KEY = "lift-log:sign-in-attempt";
+const SIGN_IN_RETRY_MS = 30_000;
+
+function redirectToSignIn() {
+  const lastAttempt = Number(sessionStorage.getItem(SIGN_IN_ATTEMPT_KEY) ?? 0);
+  if (Date.now() - lastAttempt < SIGN_IN_RETRY_MS) return;
+  sessionStorage.setItem(SIGN_IN_ATTEMPT_KEY, String(Date.now()));
+  window.location.assign("/api/signin");
+}
+
 type Saved = { id: string } | undefined;
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -14,8 +24,8 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (response.type === "opaqueredirect" || response.status === 401) {
-    window.location.reload();
-    throw new ApiError("Session expired, signing in again…");
+    redirectToSignIn();
+    throw new ApiError("Session expired. Close and reopen the app to sign in again.");
   }
   if (!response.ok) {
     const payload = (await response.json().catch(() => null)) as { error?: string } | null;
