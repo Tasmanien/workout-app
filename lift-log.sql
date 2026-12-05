@@ -58,6 +58,7 @@ INSERT INTO "movement" ("id","name","created_at") VALUES('jefit-mov-standing-cal
 INSERT INTO "movement" ("id","name","created_at") VALUES('jefit-mov-strict-press','Strict press','2026-11-21 09:21:27');
 INSERT INTO "movement" ("id","name","created_at") VALUES('jefit-mov-upright-row','Upright row','2026-11-21 09:21:27');
 INSERT INTO "movement" ("id","name","created_at") VALUES('jefit-mov-weighted-pull-up','Weighted pull-up','2026-11-21 09:21:27');
+INSERT INTO "movement" ("id","name","created_at") VALUES('4c04e102-ef2a-4663-bbd0-2e646d7b7033','Dips','2026-12-04 17:35:05');
 CREATE TABLE exercise (
   id TEXT PRIMARY KEY,
   name TEXT,
@@ -110,6 +111,7 @@ INSERT INTO "exercise" ("id","name","archived","created_at") VALUES('jefit-ex-pu
 INSERT INTO "exercise" ("id","name","archived","created_at") VALUES('jefit-ex-overhead-squat',NULL,0,'2026-11-21 09:21:27');
 INSERT INTO "exercise" ("id","name","archived","created_at") VALUES('jefit-ex-split-jerk',NULL,0,'2026-11-21 09:21:27');
 INSERT INTO "exercise" ("id","name","archived","created_at") VALUES('8faa83d6-eea4-4ebe-bcd5-d7d7e7051ed7',NULL,0,'2026-11-22 20:13:31');
+INSERT INTO "exercise" ("id","name","archived","created_at") VALUES('4a47315e-28d6-435c-a94d-29ab9d8a0aee',NULL,0,'2026-12-04 17:35:07');
 CREATE TABLE exercise_part (
   exercise_id TEXT NOT NULL REFERENCES exercise(id) ON DELETE CASCADE,
   position INTEGER NOT NULL,
@@ -166,6 +168,7 @@ INSERT INTO "exercise_part" ("exercise_id","position","movement_id","reps") VALU
 INSERT INTO "exercise_part" ("exercise_id","position","movement_id","reps") VALUES('8faa83d6-eea4-4ebe-bcd5-d7d7e7051ed7',0,'jefit-mov-snatch',1);
 INSERT INTO "exercise_part" ("exercise_id","position","movement_id","reps") VALUES('8faa83d6-eea4-4ebe-bcd5-d7d7e7051ed7',1,'jefit-mov-hang-snatch',1);
 INSERT INTO "exercise_part" ("exercise_id","position","movement_id","reps") VALUES('8faa83d6-eea4-4ebe-bcd5-d7d7e7051ed7',2,'jefit-mov-overhead-squat',3);
+INSERT INTO "exercise_part" ("exercise_id","position","movement_id","reps") VALUES('4a47315e-28d6-435c-a94d-29ab9d8a0aee',0,'4c04e102-ef2a-4663-bbd0-2e646d7b7033',1);
 CREATE TABLE scheme (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL UNIQUE COLLATE NOCASE,
@@ -1724,6 +1727,9 @@ INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source",
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('a6d8893c-02b1-4ed6-9f11-6992549d9a8a','jefit-ex-snatch','scheme-1rm','2026-11-30',NULL,'app','2026-11-30 18:52:04');
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('778f98b8-2997-4a82-a83d-7b40f0719cc3','jefit-ex-front-squat','scheme-5x5','2026-12-03',NULL,'app','2026-12-03 11:56:41');
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('188184b2-5b60-441e-b368-ef0103d583d0','jefit-ex-front-squat','scheme-1rm','2026-12-03',NULL,'app','2026-12-03 12:08:21');
+INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('6c0e70c5-9c38-4e46-bd62-ca9241dd51f8','jefit-ex-clean','scheme-1rm','2026-12-04',NULL,'app','2026-12-04 16:10:56');
+INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('d7989369-9e65-49db-9751-cfd1a96a463a','jefit-ex-clean-jerk','scheme-1rm','2026-12-04',NULL,'app','2026-12-04 16:59:53');
+INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('7fc0a1ae-697f-4539-8626-2b45fb23f865','4a47315e-28d6-435c-a94d-29ab9d8a0aee','scheme-3x3','2026-12-04',NULL,'app','2026-12-04 23:13:30');
 CREATE TABLE log_set (
   id TEXT PRIMARY KEY,
   log_entry_id TEXT NOT NULL REFERENCES log_entry(id) ON DELETE CASCADE,
@@ -5904,6 +5910,14 @@ INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","succes
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('48308ea2-e352-4626-a142-ad6ea7bc2247','778f98b8-2997-4a82-a83d-7b40f0719cc3',3,5,80,1);
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('de64c914-34d6-422e-a995-85ef35ac5795','778f98b8-2997-4a82-a83d-7b40f0719cc3',4,5,80,1);
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('5d383494-ecdd-4115-9c83-7a7b39f2f8c3','188184b2-5b60-441e-b368-ef0103d583d0',0,1,100,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('34bb4ce2-6041-4802-8587-da47cd8fd41d','6c0e70c5-9c38-4e46-bd62-ca9241dd51f8',0,1,96,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('f1b3fb22-30fe-4370-9d1e-71b9062cf353','d7989369-9e65-49db-9751-cfd1a96a463a',0,1,70,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('a75b781c-216c-40bc-ae79-2a7b820b5c17','d7989369-9e65-49db-9751-cfd1a96a463a',1,1,74,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('dadfbd62-7971-47f7-bb29-54fec9bfd978','d7989369-9e65-49db-9751-cfd1a96a463a',2,1,78,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('fc6dfa0e-f278-475c-981c-845550a065ab','d7989369-9e65-49db-9751-cfd1a96a463a',3,1,80,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('a79271ca-f7ca-45e6-8fc9-fc0e0d89e869','7fc0a1ae-697f-4539-8626-2b45fb23f865',0,3,40,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('fb0ae116-ec9c-4f55-9ac2-ef5ee056773b','7fc0a1ae-697f-4539-8626-2b45fb23f865',1,3,40,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('c99b83f1-5db3-4201-9e94-ac362311a199','7fc0a1ae-697f-4539-8626-2b45fb23f865',2,3,40,1);
 CREATE TABLE benchmark (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL UNIQUE COLLATE NOCASE,
