@@ -1730,6 +1730,7 @@ INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source",
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('6c0e70c5-9c38-4e46-bd62-ca9241dd51f8','jefit-ex-clean','scheme-1rm','2026-12-04',NULL,'app','2026-12-04 16:10:56');
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('d7989369-9e65-49db-9751-cfd1a96a463a','jefit-ex-clean-jerk','scheme-1rm','2026-12-04',NULL,'app','2026-12-04 16:59:53');
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('7fc0a1ae-697f-4539-8626-2b45fb23f865','4a47315e-28d6-435c-a94d-29ab9d8a0aee','scheme-3x3','2026-12-04',NULL,'app','2026-12-04 23:13:30');
+INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('cdceca24-40f8-418c-b685-b31e259f8a42','jefit-ex-back-squat','scheme-5x5','2026-12-10',NULL,'app','2026-12-10 12:16:46');
 CREATE TABLE log_set (
   id TEXT PRIMARY KEY,
   log_entry_id TEXT NOT NULL REFERENCES log_entry(id) ON DELETE CASCADE,
@@ -5918,6 +5919,11 @@ INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","succes
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('a79271ca-f7ca-45e6-8fc9-fc0e0d89e869','7fc0a1ae-697f-4539-8626-2b45fb23f865',0,3,40,1);
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('fb0ae116-ec9c-4f55-9ac2-ef5ee056773b','7fc0a1ae-697f-4539-8626-2b45fb23f865',1,3,40,1);
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('c99b83f1-5db3-4201-9e94-ac362311a199','7fc0a1ae-697f-4539-8626-2b45fb23f865',2,3,40,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('851abecb-5817-4bf5-9323-ff04feba5b74','cdceca24-40f8-418c-b685-b31e259f8a42',0,5,100,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('e9ac2a93-4358-4c9b-8936-88d03452a5bf','cdceca24-40f8-418c-b685-b31e259f8a42',1,5,100,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('f2e82a2a-2e5e-42c3-bbfa-e57607f0f0e0','cdceca24-40f8-418c-b685-b31e259f8a42',2,5,100,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('91cb2531-d977-4b65-8b9b-6b86abf0f68a','cdceca24-40f8-418c-b685-b31e259f8a42',3,5,100,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('b52613eb-62e8-45ec-9623-6a2e69837db5','cdceca24-40f8-418c-b685-b31e259f8a42',4,5,100,1);
 CREATE TABLE benchmark (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL UNIQUE COLLATE NOCASE,
