@@ -1731,6 +1731,7 @@ INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source",
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('d7989369-9e65-49db-9751-cfd1a96a463a','jefit-ex-clean-jerk','scheme-1rm','2026-12-04',NULL,'app','2026-12-04 16:59:53');
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('7fc0a1ae-697f-4539-8626-2b45fb23f865','4a47315e-28d6-435c-a94d-29ab9d8a0aee','scheme-3x3','2026-12-04',NULL,'app','2026-12-04 23:13:30');
 INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('cdceca24-40f8-418c-b685-b31e259f8a42','jefit-ex-back-squat','scheme-5x5','2026-12-10',NULL,'app','2026-12-10 12:16:46');
+INSERT INTO "log_entry" ("id","exercise_id","scheme_id","date","notes","source","created_at") VALUES('dfe34b38-ca1e-49b9-ba02-f321b6e7feb5','jefit-ex-bench-press','scheme-1rm','2026-12-23',NULL,'app','2026-12-24 04:37:13');
 CREATE TABLE log_set (
   id TEXT PRIMARY KEY,
   log_entry_id TEXT NOT NULL REFERENCES log_entry(id) ON DELETE CASCADE,
@@ -5924,6 +5925,7 @@ INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","succes
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('f2e82a2a-2e5e-42c3-bbfa-e57607f0f0e0','cdceca24-40f8-418c-b685-b31e259f8a42',2,5,100,1);
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('91cb2531-d977-4b65-8b9b-6b86abf0f68a','cdceca24-40f8-418c-b685-b31e259f8a42',3,5,100,1);
 INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('b52613eb-62e8-45ec-9623-6a2e69837db5','cdceca24-40f8-418c-b685-b31e259f8a42',4,5,100,1);
+INSERT INTO "log_set" ("id","log_entry_id","position","reps","weight_kg","success") VALUES('3382ff28-20e5-40ae-844e-f3ae7466d3f3','dfe34b38-ca1e-49b9-ba02-f321b6e7feb5',0,1,105,1);
 CREATE TABLE benchmark (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL UNIQUE COLLATE NOCASE,
@@ -5935,6 +5937,7 @@ CREATE TABLE benchmark (
 INSERT INTO "benchmark" ("id","name","category","protocol","archived","created_at") VALUES('bm-murph','Murph','CrossFit',replace('For time:\n1 mile run\n100 pull-ups\n200 push-ups\n300 air squats\n1 mile run\nRx: 9 kg / 20 lb vest, reps can be partitioned.','\n',char(10)),0,'2026-11-23 08:20:40');
 INSERT INTO "benchmark" ("id","name","category","protocol","archived","created_at") VALUES('bm-hyrox-emom-6x5','Hyrox EMOM 6×5''','Hyrox',replace('Every 5 minutes, 6 rounds (30 min):\n400 m run, then max on the station until the 5 minutes are up.\nStations in order: row, sled push, SkiErg, burpee broad jumps, wall balls, sandbag lunges.\nPro weights.','\n',char(10)),0,'2026-11-23 08:20:40');
 INSERT INTO "benchmark" ("id","name","category","protocol","archived","created_at") VALUES('eda8454f-0898-44f7-a563-81d47825cde6','Ankle knee-to-wall','Mobility',NULL,0,'2026-11-23 18:08:25');
+INSERT INTO "benchmark" ("id","name","category","protocol","archived","created_at") VALUES('fb1778e7-504a-4d75-bf65-f3366f2b9c2b','Cindy','CrossFit',replace('AMRAP 20’\n5 pull-ups\n10 push-ups \n15 air squats','\n',char(10)),0,'2026-12-24 04:38:05');
 CREATE TABLE benchmark_measure (
   id TEXT PRIMARY KEY,
   benchmark_id TEXT NOT NULL REFERENCES benchmark(id) ON DELETE CASCADE,
@@ -5952,6 +5955,7 @@ INSERT INTO "benchmark_measure" ("id","benchmark_id","position","name","unit","b
 INSERT INTO "benchmark_measure" ("id","benchmark_id","position","name","unit","better") VALUES('bm-hyrox-lunges','bm-hyrox-emom-6x5',5,'Lunges','m','higher');
 INSERT INTO "benchmark_measure" ("id","benchmark_id","position","name","unit","better") VALUES('86d81091-75fb-4b55-b176-a42ae8f5fd32','eda8454f-0898-44f7-a563-81d47825cde6',0,'Left','cm','higher');
 INSERT INTO "benchmark_measure" ("id","benchmark_id","position","name","unit","better") VALUES('e516be52-302e-4d2b-aa03-1e867009a07f','eda8454f-0898-44f7-a563-81d47825cde6',1,'Right','cm','higher');
+INSERT INTO "benchmark_measure" ("id","benchmark_id","position","name","unit","better") VALUES('3f980a9e-10ad-4a87-8680-519a70ace28a','fb1778e7-504a-4d75-bf65-f3366f2b9c2b',0,'Score','rounds_reps','higher');
 CREATE TABLE benchmark_result (
   id TEXT PRIMARY KEY,
   benchmark_id TEXT NOT NULL REFERENCES benchmark(id) ON DELETE CASCADE,
@@ -5963,6 +5967,7 @@ CREATE TABLE benchmark_result (
 INSERT INTO "benchmark_result" ("id","benchmark_id","date","variant","notes","created_at") VALUES('bm-murph-2026-05-25','bm-murph','2026-05-25','No vest',NULL,'2026-11-23 08:20:40');
 INSERT INTO "benchmark_result" ("id","benchmark_id","date","variant","notes","created_at") VALUES('bm-hyrox-2026-11-12','bm-hyrox-emom-6x5','2026-11-12',NULL,NULL,'2026-11-23 08:37:20');
 INSERT INTO "benchmark_result" ("id","benchmark_id","date","variant","notes","created_at") VALUES('ffe9e5e4-f949-4c4e-8468-8c7b555e833a','eda8454f-0898-44f7-a563-81d47825cde6','2026-11-23',NULL,NULL,'2026-11-23 20:21:03');
+INSERT INTO "benchmark_result" ("id","benchmark_id","date","variant","notes","created_at") VALUES('d7000471-f400-4195-b75e-c34810acb589','fb1778e7-504a-4d75-bf65-f3366f2b9c2b','2026-12-23',NULL,NULL,'2026-12-24 04:38:19');
 CREATE TABLE benchmark_value (
   result_id TEXT NOT NULL REFERENCES benchmark_result(id) ON DELETE CASCADE,
   measure_id TEXT NOT NULL REFERENCES benchmark_measure(id),
@@ -5978,6 +5983,7 @@ INSERT INTO "benchmark_value" ("result_id","measure_id","value") VALUES('bm-hyro
 INSERT INTO "benchmark_value" ("result_id","measure_id","value") VALUES('bm-hyrox-2026-11-12','bm-hyrox-lunges',62);
 INSERT INTO "benchmark_value" ("result_id","measure_id","value") VALUES('ffe9e5e4-f949-4c4e-8468-8c7b555e833a','86d81091-75fb-4b55-b176-a42ae8f5fd32',10);
 INSERT INTO "benchmark_value" ("result_id","measure_id","value") VALUES('ffe9e5e4-f949-4c4e-8468-8c7b555e833a','e516be52-302e-4d2b-aa03-1e867009a07f',12.75);
+INSERT INTO "benchmark_value" ("result_id","measure_id","value") VALUES('d7000471-f400-4195-b75e-c34810acb589','3f980a9e-10ad-4a87-8680-519a70ace28a',13008);
 DELETE FROM sqlite_sequence;
 INSERT INTO "sqlite_sequence" ("name","seq") VALUES('d1_migrations',4);
 CREATE INDEX exercise_part_movement ON exercise_part(movement_id);
